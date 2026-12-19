@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "MS Banque - TP REST",
+    "description": "Tester les comptes en JSON et XML. Démarrer Spring Boot sur le port 8082 avant les requêtes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082/banque/comptes"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Liste JSON",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "GET - Liste XML",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "GET - Compte par ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/1"
+      }
+    },
+    {
+      "name": "POST - Création JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solde\": 1500,\n  \"dateCreation\": \"2024-11-01\",\n  \"type\": \"COURANT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST - Création XML",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          }
+        ],
+        "url": "{{baseUrl}}",
+        "body": {
+          "mode": "raw",
+          "raw": "<compte>\n  <solde>1500</solde>\n  <dateCreation>2024-11-01</dateCreation>\n  <type>COURANT</type>\n</compte>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PUT - Modification JSON",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solde\": 2000,\n  \"dateCreation\": \"2024-11-01\",\n  \"type\": \"EPARGNE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PUT - Modification XML",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/xml"
+          }
+        ],
+        "url": "{{baseUrl}}/1",
+        "body": {
+          "mode": "raw",
+          "raw": "<compte>\n  <solde>2000</solde>\n  <dateCreation>2024-11-01</dateCreation>\n  <type>EPARGNE</type>\n</compte>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE - Suppression",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:8082/banque/comptes
+
+### Liste JSON
+GET {{baseUrl}}
+Accept: application/json
+
+### Liste XML
+GET {{baseUrl}}
+Accept: application/xml
+
+### Compte par ID JSON
+GET {{baseUrl}}/1
+Accept: application/json
+
+### Créer JSON
+POST {{baseUrl}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "solde": 1500.0,
+  "dateCreation": "2024-11-01",
+  "type": "COURANT"
+}
+
+### Créer XML
+POST {{baseUrl}}
+Content-Type: application/xml
+Accept: application/xml
+
+<compte>
+    <solde>1500.0</solde>
+    <dateCreation>2024-11-01</dateCreation>
+    <type>COURANT</type>
+</compte>
+
+### Modifier JSON
+PUT {{baseUrl}}/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "solde": 2000.0,
+  "dateCreation": "2024-11-01",
+  "type": "EPARGNE"
+}
+
+### Modifier XML
+PUT {{baseUrl}}/1
+Content-Type: application/xml
+Accept: application/xml
+
+<compte>
+    <solde>2000.0</solde>
+    <dateCreation>2024-11-01</dateCreation>
+    <type>EPARGNE</type>
+</compte>
+
+### Supprimer (à lancer en dernier)
+DELETE {{baseUrl}}/1
