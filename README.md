@@ -116,9 +116,6 @@ CompteControllerTest vérifie le CRUD JSON/XML, le statut 201, le header Locatio
 les réponses 404 et la validation de base. Les tests utilisent une base H2 dédiée
 (jdbc:h2:mem:banque_tests).
 
-## Remarque
+<img width="738" height="412" alt="image" src="https://github.com/user-attachments/assets/80288e3e-3ccd-4287-a543-6f69d81f8370" />
+<img width="734" height="406" alt="image" src="https://github.com/user-attachments/assets/54877e94-e84e-403d-800d-1f7614efc197" />
 
-Le solde utilise double, conformément au TP. Pour une véritable application
-bancaire, prévoir BigDecimal, des règles métier, des transactions, l'authentification
-et une base persistante sécurisée. La console H2 est activée uniquement pour
-cette démonstration locale.
